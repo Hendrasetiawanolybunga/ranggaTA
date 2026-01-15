@@ -1,0 +1,28 @@
+<!-- Penyewaan Report Table -->
+{% load humanize %}
+<table class="table table-bordered table-striped table-report" style="width: 100%; table-layout: fixed;">
+    <thead class="thead-dark">
+        <tr>
+            <th class="text-center" style="width: 8%; white-space: nowrap;">No</th>
+            <th style="width: 25%;">Pelanggan</th>
+            <th style="width: 32%;">Paket</th>
+            <th style="width: 15%; white-space: nowrap;">Tgl Pasang</th>
+            <th class="text-right" style="width: 20%;">Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for penyewaan in data %}
+        <tr>
+            <td class="text-center">{{ forloop.counter }}</td>
+            <td>{{ penyewaan.pelanggan.nama }}</td>
+            <td>{{ penyewaan.paket.nama_paket }}</td>
+            <td>{{ penyewaan.tgl_pasang|date:"d/m/Y" }}</td>
+            <td class="text-right">Rp {{ penyewaan.total_harga|intcomma }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="5" class="text-center text-muted">Tidak ada data penyewaan</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>

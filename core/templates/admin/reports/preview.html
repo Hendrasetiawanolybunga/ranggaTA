@@ -1,0 +1,94 @@
+{% extends "admin/base_site.html" %}
+{% load static %}
+{% load humanize %}
+
+{% block content %}
+<div class="container-fluid">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white">
+            <h3 class="card-title mb-0">
+                <i class="fas fa-filter mr-2"></i>
+                Filter Laporan {{ report_type|upper }}
+            </h3>
+        </div>
+        
+        <div class="card-body">
+            <!-- Filter Form -->
+            <form method="get" class="form-inline mb-4 p-3 bg-light border rounded">
+                <input type="hidden" name="type" value="{{ report_type }}">
+                
+                <div class="form-group mr-3">
+                    <label class="mr-2 font-weight-bold">Mulai:</label>
+                    <input type="date" name="start_date" class="form-control" value="{{ start_date }}">
+                </div>
+                
+                <div class="form-group mr-3">
+                    <label class="mr-2 font-weight-bold">Sampai:</label>
+                    <input type="date" name="end_date" class="form-control" value="{{ end_date }}">
+                </div>
+                
+                <button type="submit" class="btn btn-primary mr-2">
+                    <i class="fas fa-search"></i> Filter
+                </button>
+                
+                <!-- PDF Export Button - Adds &export=pdf parameter -->
+                <a href="?{{ request.GET.urlencode }}&export=pdf" target="_blank" class="btn btn-danger">
+                    <i class="fas fa-file-pdf"></i> Cetak PDF
+                </a>
+            </form>
+
+            <hr>
+
+            <!-- Report Preview Content -->
+            <div class="p-4 bg-white border shadow-sm" id="report-content">
+                <!-- Company Header -->
+                <div class="text-center border-bottom pb-3 mb-4">
+                    <h2 class="mb-0 mt-2">DSLIGHTING27</h2>
+                    <p class="text-muted mb-0">Kupang, NTT | WA: 085738314018</p>
+                    <p class="text-muted mb-0"><small>Laporan Sistem Penyewaan Lighting</small></p>
+                </div>
+                
+                <h4 class="text-center mt-4 mb-4 font-weight-bold">LAPORAN {{ report_type|upper }}</h4>
+                
+                {% if start_date and end_date %}
+                <p class="text-center text-muted mb-4">Periode: {{ start_date }} s/d {{ end_date }}</p>
+                {% endif %}
+
+                <!-- Summary Statistics -->
+                {% include "admin/reports/components/summary_stats.html" %}
+
+                <!-- Data Table -->
+                {% if report_type == 'pelanggan' %}
+                    {% include "admin/reports/tables/pelanggan.html" %}
+                {% elif report_type == 'penyewaan' %}
+                    {% include "admin/reports/tables/penyewaan.html" %}
+                {% elif report_type == 'keuangan' %}
+                    {% include "admin/reports/tables/keuangan.html" %}
+                {% elif report_type == 'paket' %}
+                    {% include "admin/reports/tables/paket.html" %}
+                {% endif %}
+
+                <!-- Footer -->
+                <div class="mt-4 text-right text-muted" style="font-size: 12px;">
+                    <p>Dicetak pada: {{ generated_at|date:"d F Y, H:i" }} WIB</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .table-report {
+        font-size: 14px;
+    }
+    .table-report th {
+        background-color: #f8f9fa;
+        font-weight: bold;
+    }
+    .badge-status {
+        padding: 5px 10px;
+        border-radius: 3px;
+        font-size: 12px;
+    }
+</style>
+{% endblock %}

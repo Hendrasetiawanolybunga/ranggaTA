@@ -1,0 +1,12 @@
+<!-- Company Letter Head Component -->
+<div style="display: flex; align-items: center; border-bottom: 3px solid #000; padding-bottom: 10px; margin-bottom: 20px;">
+    {% if logo_path %}
+    <img src="file://{{ logo_path }}" 
+         style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover; border: 2px solid #333; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+    {% endif %}
+    <div style="margin-left: 20px; flex-grow: 1; text-align: center;">
+        <h2 style="margin: 0; font-size: 24px; font-weight: bold; color: #333;">{{ company_name|default:"DSLIGHTING27" }}</h2>
+        <p style="margin: 5px 0 0 0; font-size: 14px; color: #555;">Penyewaan Lighting & Alat Pesta Profesional</p>
+        <p style="margin: 3px 0 0 0; font-size: 12px; color: #777;">{{ company_address|default:"Kupang, NTT" }} | WA: {{ company_phone|default:"085738314018" }}</p>
+    </div>
+</div>

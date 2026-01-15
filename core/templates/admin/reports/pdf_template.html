@@ -1,0 +1,144 @@
+{% load humanize %}
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        @page { size: A4 portrait; margin: 1.5cm; }
+        body { font-family: Helvetica, Arial, sans-serif; font-size: 10pt; color: #333; }
+        
+        /* Header: Bersih tanpa logo */
+        .header { text-align: center; margin-bottom: 10px; width: 100%; }
+        .header h1 { margin: 0; font-size: 18pt; text-transform: uppercase; }
+        .header .subtitle { margin: 0; font-size: 9pt; line-height: 1.1; }
+        .header .address { margin: 0; font-size: 9pt; line-height: 1.1; padding-bottom: 5px; }
+        
+        /* Garis full kertas di bawah kop */
+        .header-line { border-top: 2px solid black; margin-top: 2px; width: 100%; }
+
+        /* Tabel: Full Horizontal & Auto-Wrap */
+        table { width: 100%; border-collapse: collapse; table-layout: fixed; margin-top: 10px; }
+        th { background-color: #f2f2f2; border: 1px solid #333; padding: 8px; font-size: 9pt; }
+        td { border: 1px solid #333; padding: 6px; font-size: 9pt; word-wrap: break-word; overflow-wrap: break-word; white-space: normal; vertical-align: middle; }
+        
+        .text-center { text-align: center; }
+        .text-right { text-align: right; }
+
+        /* TDD Minimalis di Kanan Bawah */
+        .tdd-section { margin-top: 30px; width: 100%; }
+        .tdd-table { border: none !important; }
+        .tdd-table td { border: none !important; padding: 0; }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>DSLIGHTING27</h1>
+        <p class="subtitle">Penyewaan Lighting & Alat Pesta Profesional</p>
+        <p class="address">Naibonat, Kab. Kupang | WA: 085738314018</p>
+    </div>
+    <div class="header-line"></div>
+
+    <h3 class="text-center">LAPORAN {{ report_type|upper }}</h3>
+    {% if start_date %}<p class="text-center">Periode: {{ start_date }} s/d {{ end_date }}</p>{% endif %}
+
+    <table width="100%" border="1">
+        {% if report_type == 'penyewaan' %}
+            <thead>
+                <tr>
+                    <th style="width: 8%;">No</th>
+                    <th style="width: 22%;">Pelanggan</th>
+                    <th style="width: 35%;">Paket</th>
+                    <th style="width: 15%;">Tgl Pasang</th>
+                    <th style="width: 20%;">Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in data %}
+                <tr>
+                    <td class="text-center">{{ forloop.counter }}</td>
+                    <td>{{ item.pelanggan.nama|default:"-" }}</td>
+                    <td>{{ item.paket.nama|default:"Paket Tidak Tersedia" }}</td>
+                    <td class="text-center">{{ item.tgl_pasang|date:"d/m/Y"|default:"-" }}</td>
+                    <td class="text-right">Rp {{ item.total_harga|default:0|intcomma }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        {% elif report_type == 'paket' %}
+            <thead>
+                <tr>
+                    <th style="width: 8%;">No</th>
+                    <th style="width: 42%;">Nama Paket</th>
+                    <th style="width: 20%;">Harga</th>
+                    <th style="width: 15%;">Stok</th>
+                    <th style="width: 15%;">Disewa</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in data %}
+                <tr>
+                    <td class="text-center">{{ forloop.counter }}</td>
+                    <td>{{ item.nama|default:"-" }}</td>
+                    <td class="text-right">Rp {{ item.harga|default:0|intcomma }}</td>
+                    <td class="text-center">{{ item.stok|default:0 }}</td>
+                    <td class="text-center">{{ item.kali_disewa|default:0 }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        {% elif report_type == 'keuangan' %}
+            <thead>
+                <tr>
+                    <th style="width: 8%;">No</th>
+                    <th style="width: 30%;">Pelanggan</th>
+                    <th style="width: 25%;">Tanggal</th>
+                    <th style="width: 37%;" class="text-right">Jumlah</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in data %}
+                <tr>
+                    <td class="text-center">{{ forloop.counter }}</td>
+                    <td>{{ item.penyewaan.pelanggan.nama|default:"-" }}</td>
+                    <td>{{ item.tanggal_transaksi|date:"d/m/Y H:i"|default:"-" }}</td>
+                    <td class="text-right">Rp {{ item.jumlah_bayar|default:0|intcomma }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        {% elif report_type == 'pelanggan' %}
+            <thead>
+                <tr>
+                    <th style="width: 8%;">No</th>
+                    <th style="width: 25%;">Nama Pelanggan</th>
+                    <th style="width: 17%;">Nomor Telepon</th>
+                    <th style="width: 35%;">Alamat</th>
+                    <th style="width: 15%;" class="text-center">Jml Pesanan</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in data %}
+                <tr>
+                    <td class="text-center">{{ forloop.counter }}</td>
+                    <td>{{ item.nama|default:"-" }}</td>
+                    <td>{{ item.nomor_telepon|default:"-" }}</td>
+                    <td>{{ item.alamat|truncatewords:8|default:"-" }}</td>
+                    <td class="text-center">{{ item.total_order|default:0 }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        {% endif %}
+    </table>
+
+    <div class="tdd-section">
+        <table class="tdd-table">
+            <tr>
+                <td style="width: 65%;"></td>
+                <td style="width: 35%; text-align: right;">
+                    <p>Naibonat, {% now "d F Y" %}</p>
+                    <p>Mengetahui,</p>
+                    <br><br>
+                    <p><strong>Ovaldy Seik</strong></p>
+                </td>
+            </tr>
+        </table>
+    </div>
+</body>
+</html>

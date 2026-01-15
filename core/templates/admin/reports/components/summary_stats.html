@@ -1,0 +1,108 @@
+<!-- Summary Statistics Component -->
+{% load humanize %}
+<div class="row mb-4">
+    {% if report_type == 'pelanggan' %}
+        <div class="col-md-4">
+            <div class="card bg-info text-white text-center">
+                <div class="card-body">
+                    <h3 class="mb-0">{{ total_customers }}</h3>
+                    <p class="mb-0">Total Pelanggan</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-success text-white text-center">
+                <div class="card-body">
+                    <h3 class="mb-0">{{ total_orders }}</h3>
+                    <p class="mb-0">Total Pesanan</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-primary text-white text-center">
+                <div class="card-body">
+                    <h3 class="mb-0">Rp {{ total_spent|intcomma }}</h3>
+                    <p class="mb-0">Total Belanja</p>
+                </div>
+            </div>
+        </div>
+    
+    {% elif report_type == 'penyewaan' %}
+        <div class="col-md-4">
+            <div class="card bg-primary text-white text-center">
+                <div class="card-body">
+                    <h4 class="mb-0">{{ total_orders }}</h4>
+                    <p class="mb-0"><small>Total Pesanan</small></p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-success text-white text-center">
+                <div class="card-body">
+                    <h4 class="mb-0">Rp {{ total_revenue|intcomma }}</h4>
+                    <p class="mb-0"><small>Total Pendapatan</small></p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-info text-white text-center">
+                <div class="card-body">
+                    <h4 class="mb-0">{{ confirmed_count }}</h4>
+                    <p class="mb-0"><small>Dikonfirmasi</small></p>
+                </div>
+            </div>
+        </div>
+    
+    {% elif report_type == 'keuangan' %}
+        <div class="col-md-4">
+            <div class="card bg-success text-white text-center">
+                <div class="card-body">
+                    <h3 class="mb-0">Rp {{ total_pendapatan|intcomma }}</h3>
+                    <p class="mb-0">Total Pendapatan</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-info text-white text-center">
+                <div class="card-body">
+                    <h3 class="mb-0">{{ total_transactions }}</h3>
+                    <p class="mb-0">Transaksi Terverifikasi</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-primary text-white text-center">
+                <div class="card-body">
+                    <h3 class="mb-0">{{ transfer_count }} / {{ cash_count }}</h3>
+                    <p class="mb-0">Transfer / Cash</p>
+                </div>
+            </div>
+        </div>
+    
+    {% elif report_type == 'paket' %}
+        <div class="col-md-4">
+            <div class="card bg-info text-white text-center">
+                <div class="card-body">
+                    <h3 class="mb-0">{{ total_packages }}</h3>
+                    <p class="mb-0">Total Paket</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-warning text-white text-center">
+                <div class="card-body">
+                    <h3 class="mb-0">{{ total_rentals }}</h3>
+                    <p class="mb-0">Total Penyewaan</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card bg-success text-white text-center">
+                <div class="card-body">
+                    <h3 class="mb-0">Rp {{ total_revenue|intcomma }}</h3>
+                    <p class="mb-0">Total Revenue</p>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>

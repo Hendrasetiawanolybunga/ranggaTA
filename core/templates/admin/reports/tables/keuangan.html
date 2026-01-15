@@ -1,0 +1,26 @@
+<!-- Keuangan Report Table -->
+{% load humanize %}
+<table class="table table-bordered table-striped table-report" style="width: 100%; table-layout: fixed;">
+    <thead class="thead-dark">
+        <tr>
+            <th class="text-center" style="width: 8%; white-space: nowrap;">No</th>
+            <th style="width: 30%;">Pelanggan</th>
+            <th style="width: 25%; white-space: nowrap;">Tanggal</th>
+            <th class="text-right" style="width: 37%;">Jumlah</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for transaksi in data %}
+        <tr>
+            <td class="text-center">{{ forloop.counter }}</td>
+            <td>{{ transaksi.penyewaan.pelanggan.nama }}</td>
+            <td>{{ transaksi.tanggal_transaksi|date:"d/m/Y H:i" }}</td>
+            <td class="text-right">Rp {{ transaksi.jumlah_bayar|intcomma }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="4" class="text-center text-muted">Tidak ada data transaksi</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
